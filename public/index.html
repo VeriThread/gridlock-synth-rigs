@@ -1,8 +1,112 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GRIDLOCK // SYNTH-RIGS</title><link rel="stylesheet" href="/style.css"></head><body>
-<header><div><h1>GRIDLOCK <span>// SYNTH-RIGS</span></h1><p>Fake mining. Real receipts. Mock mode — no real ads, offers, money, or payout.</p></div><button id="login">Demo login</button></header>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRIDLOCK // SYNTH-RIGS — Not mining. Just receipts.</title>
+<meta name="description" content="Build a synth rig, run mock contracts, watch the pot split. Mock mode: no real ads, offers, money, or payout.">
+<link rel="stylesheet" href="/style.css">
+</head><body>
+<div class="mockbanner">MOCK MODE — no real ads, offers, money, or payout. Every $ below is simulated.</div>
+<header>
+ <div><h1>GRIDLOCK <span>// SYNTH-RIGS</span></h1>
+ <p class="tagline">Not mining. Just receipts.</p>
+ <p class="sub">Build a synth rig. Complete real offers later. Watch the pot and your pending share.</p></div>
+ <div class="headbtns">
+  <button id="haptics" aria-pressed="true">Haptics on</button>
+  <button id="founder" title="Founder test exclusion">Founder test</button>
+ </div>
+</header>
 <main>
-<section class="cards"><div class="card"><label>Effective Power</label><strong id="power">–</strong><small id="thermal"></small></div><div class="card"><label>Heat</label><strong id="heat">–</strong><div class="bar"><i id="heatbar"></i></div></div><div class="card"><label>Credits</label><strong id="credits">–</strong><small id="spent"></small></div><div class="card"><label>Pending / Cashable</label><strong id="balances">–</strong><small>$5 mock cash-out minimum</small></div></section>
-<section class="layout"><div class="panel"><h2>Rig rack</h2><p>Select a module, tap an empty bay. Cores beside coolers and signal beside power cells synergize. Tap installed module to remove.</p><div id="palette"></div><div id="grid"></div><div class="row"><button data-profile="eco">Eco</button><button data-profile="balanced">Balanced</button><button data-profile="overdrive">Overdrive</button><button id="repair">Repair · 15</button></div></div>
-<div class="panel"><h2>Mock contracts</h2><p>Simulated offerwall only. Founder end-test uses mock/sandbox; never complete live offers on your own walls for cashable rewards.</p><div id="contracts"></div><h2>Reward pot</h2><p id="pot"></p><div class="split"><span style="width:60%">Player 60%</span><span style="width:25%">Margin 25%</span><span style="width:15%">Reserve 15%</span></div><div class="row"><button id="settle">Settle epoch</button><button id="advance">Advance sim day</button><button id="cashout">Mock cash out</button><button id="reset">Reset</button></div></div></section>
-<section class="layout"><div class="panel"><h2>Pending ledger</h2><div id="ledger"></div></div><div class="panel"><h2>Receipts</h2><ul id="log"></ul><p><a href="/terms">Terms</a> · <a href="/privacy">Privacy</a> · <a href="/health">Health</a></p></div></section>
-</main><script src="/app.js"></script></body></html>
+ <section class="status" aria-label="Rig status">
+  <div><label>Effective Power</label><strong id="power">–</strong><small id="thermal"></small></div>
+  <div><label>Heat</label><strong id="heat">–</strong><div class="bar"><i id="heatbar"></i></div></div>
+  <div><label>Soft credits</label><strong id="credits">–</strong><small id="idle"></small></div>
+  <div><label>Pending (mock $)</label><strong id="pendingAmt">–</strong><small>holds apply</small></div>
+  <div><label>Cashable (mock $)</label><strong id="cashableAmt">–</strong><small>$5 minimum</small></div>
+ </section>
+ <button id="cta" class="cta">Loading your guest rig…</button>
+ <p id="toast" role="status" aria-live="polite"></p>
+
+ <section id="tab-rig" class="tabpage">
+  <div class="panel">
+   <h2>Your rig <span id="wearlabel" class="pill"></span></h2>
+   <p class="hint" id="synergyhint"></p>
+   <div id="palette"></div>
+   <p id="preview" class="preview" aria-live="polite"></p>
+   <div id="grid"></div>
+   <div class="row" id="profiles"></div>
+   <p class="hint" id="profiledesc"></p>
+   <div class="row"><button id="repair">Repair</button>
+   <span class="hint" id="tank"></span></div>
+  </div>
+  <div class="panel"><h2>Quests</h2><div id="quests"></div></div>
+  <div class="panel"><h2>Cosmetics shop <span class="pill">mock · style only · zero power</span></h2>
+   <p class="hint">Spend-vs-earned stays visible. Cosmetics never touch Effective Power or pot share.</p>
+   <div id="shop"></div><p class="hint" id="spendearned"></p></div>
+ </section>
+
+ <section id="tab-contracts" class="tabpage" hidden>
+  <div class="panel"><h2>Mock contracts</h2>
+   <p class="hint"><b>Pending</b> = earned on paper, inside its hold window, can still be reversed by the advertiser.
+   <b>Cashable</b> = hold cleared. Split on every gross: <b>40% to you</b> (completer) + <b>20% community pot</b> + 25% margin + 15% reversal reserve.</p>
+   <div id="contracts"></div>
+  </div>
+ </section>
+
+ <section id="tab-pot" class="tabpage" hidden>
+  <div class="panel"><h2>Community pot <span class="pill">simulated</span></h2>
+   <p id="pot"></p>
+   <div class="split" aria-label="Split 40 completer 20 community 25 margin 15 reserve">
+    <span style="width:40%">You 40%</span><span style="width:20%">Pot 20%</span><span style="width:25%">Margin 25%</span><span style="width:15%">Reserve 15%</span>
+   </div>
+   <p class="hint" id="settleinfo"></p>
+   <div class="row">
+    <button id="settle" class="primary">Settle today</button>
+    <button id="cashout">Mock cash out ($5 min)</button>
+    <button id="share">Share receipt</button>
+   </div>
+   <div id="reveal" class="reveal" hidden></div>
+  </div>
+  <div class="panel"><h2>Ledger &amp; receipts</h2>
+   <div class="row" id="filters">
+    <button data-filter="all" class="selected">All</button>
+    <button data-filter="pending">Pending</button>
+    <button data-filter="cashable">Cashable</button>
+    <button data-filter="reversed">Reversed</button>
+    <button data-filter="receipts">Receipts</button>
+   </div>
+   <div id="ledger"></div>
+   <h3>Activity</h3><ul id="log"></ul>
+  </div>
+ </section>
+
+ <section id="tab-ranks" class="tabpage" hidden>
+  <div class="panel"><h2>Ranks <span class="pill">simulated rivals</span></h2>
+   <p class="hint">Ranked by Effective Power, never by spend or cashable rewards. Guilds/pools arrive after the solo loop proves retention.</p>
+   <div id="ranks"></div>
+  </div>
+ </section>
+
+ <section id="devdrawer" class="panel dev" hidden>
+  <h2>Dev drawer (?dev=1)</h2>
+  <div class="row">
+   <button id="advance">Advance sim day</button>
+   <button id="reverse">Simulate reversal</button>
+   <button id="reset">Reset guest rig</button>
+  </div>
+ </section>
+
+ <footer>
+  <a href="/help">How money works</a> · <a href="/receipts">Public receipts</a> ·
+  <a href="/corrections">Corrections</a> · <a href="/terms">Terms</a> ·
+  <a href="/privacy">Privacy</a> · <a href="/health">Health</a>
+  <p class="hint">Rewards, when live, come from advertisers — not mining, not an investment, no guaranteed earnings.</p>
+ </footer>
+</main>
+<nav id="bottomnav" aria-label="Main">
+ <button data-tab="rig" class="selected">⬢ Rig</button>
+ <button data-tab="contracts">⌁ Contracts</button>
+ <button data-tab="pot">▦ Pot</button>
+ <button data-tab="ranks">✣ Ranks</button>
+</nav>
+<script src="/app.js"></script>
+</body></html>

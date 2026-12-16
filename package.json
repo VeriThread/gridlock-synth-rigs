@@ -1,1 +1,16 @@
-{"dependencies":{"pg":"^8.13.1"},"engines":{"node":">=20"},"name":"gridlock-synth-rigs","private":true,"scripts":{"start":"node src/server.js","test":"node --test"},"type":"commonjs","version":"0.1.0"}
+{
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "gridlock-synth-rigs",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "type": "commonjs",
+  "version": "0.2.0"
+}
